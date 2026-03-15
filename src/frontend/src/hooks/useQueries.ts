@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { Product } from "../backend.d";
 import { useActor } from "./useActor";
 
 export function useGetAllProducts() {
@@ -77,6 +78,29 @@ export function useSubmitInquiry() {
     }: { name: string; email: string; message: string }) => {
       if (!actor) throw new Error("No actor");
       await actor.submitInquiry(name, email, message);
+    },
+  });
+}
+
+export function useUpdateProduct() {
+  const { actor } = useActor();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (product: Product) => {
+      if (!actor) throw new Error("No actor");
+      await actor.updateProduct(
+        product.id,
+        product.name,
+        product.description,
+        product.price,
+        product.category,
+        product.benefit,
+        product.imageUrl,
+      );
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["products"] });
+      queryClient.invalidateQueries({ queryKey: ["favorites"] });
     },
   });
 }
