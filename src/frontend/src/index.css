@@ -1,0 +1,167 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Raat Ki Roshni — Dark Luxury Night Theme */
+    --background: 0.12 0.02 285;
+    --foreground: 0.92 0.02 85;
+
+    --card: 0.15 0.03 285;
+    --card-foreground: 0.92 0.02 85;
+
+    --popover: 0.13 0.03 285;
+    --popover-foreground: 0.92 0.02 85;
+
+    /* Gold primary */
+    --primary: 0.78 0.12 75;
+    --primary-foreground: 0.1 0.02 285;
+
+    /* Deep purple secondary */
+    --secondary: 0.22 0.06 290;
+    --secondary-foreground: 0.88 0.02 85;
+
+    --muted: 0.2 0.04 285;
+    --muted-foreground: 0.6 0.04 285;
+
+    /* Moonlight accent */
+    --accent: 0.72 0.08 290;
+    --accent-foreground: 0.1 0.02 285;
+
+    --destructive: 0.55 0.18 20;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.25 0.05 285;
+    --input: 0.2 0.04 285;
+    --ring: 0.78 0.12 75;
+
+    --radius: 0.75rem;
+
+    --chart-1: 0.78 0.12 75;
+    --chart-2: 0.55 0.15 295;
+    --chart-3: 0.45 0.12 310;
+    --chart-4: 0.65 0.1 285;
+    --chart-5: 0.72 0.08 60;
+
+    --sidebar: 0.1 0.03 285;
+    --sidebar-foreground: 0.88 0.02 85;
+    --sidebar-primary: 0.78 0.12 75;
+    --sidebar-primary-foreground: 0.1 0.02 285;
+    --sidebar-accent: 0.18 0.04 285;
+    --sidebar-accent-foreground: 0.88 0.02 85;
+    --sidebar-border: 0.22 0.05 285;
+    --sidebar-ring: 0.78 0.12 75;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "DM Sans", sans-serif;
+    background-image: radial-gradient(
+        ellipse at 20% 50%,
+        oklch(0.2 0.08 290 / 0.3) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse at 80% 20%,
+        oklch(0.18 0.06 260 / 0.2) 0%,
+        transparent 50%
+      );
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: "Playfair Display", serif;
+  }
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 20px oklch(0.78 0.12 75 / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px oklch(0.78 0.12 75 / 0.6);
+  }
+}
+
+.gold-shimmer {
+  background: linear-gradient(
+    90deg,
+    oklch(0.78 0.12 75) 0%,
+    oklch(0.9 0.1 80) 30%,
+    oklch(0.95 0.08 85) 50%,
+    oklch(0.9 0.1 80) 70%,
+    oklch(0.78 0.12 75) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+.card-glow:hover {
+  box-shadow: 0 8px 32px oklch(0.55 0.15 295 / 0.3), 0 0 0 1px
+    oklch(0.78 0.12 75 / 0.2);
+  transition: box-shadow 0.3s ease;
+}
+
+.star-bg {
+  background-image: radial-gradient(
+      1px 1px at 20% 30%,
+      oklch(0.95 0.02 85 / 0.6) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      1px 1px at 60% 10%,
+      oklch(0.95 0.02 85 / 0.4) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      1px 1px at 80% 70%,
+      oklch(0.95 0.02 85 / 0.5) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      1px 1px at 40% 80%,
+      oklch(0.95 0.02 85 / 0.3) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      1px 1px at 10% 60%,
+      oklch(0.95 0.02 85 / 0.4) 0%,
+      transparent 100%
+    );
+}
